@@ -1,3 +1,4 @@
+import { finalists, missions, missionRules } from "./final";
 // 全站文字內容集中處（唯一事實來源＝簡章 v4）。改文字改這裡即可。
 
 export const site = {
@@ -8,7 +9,7 @@ export const site = {
   // SEO：標題含關鍵字「麥塊盃」「Minecraft 教育版」「運算思維」
   seoTitle: "2026 麥塊盃 | Minecraft 教育版運算思維創意大賽",
   seoDescription:
-    "2026 麥塊盃（Minecraft 教育版創意大賽）主題「萬物共生：動態平衡與生態調控」。國小到高中生 2～4 人組隊，全程線上，用麥塊教育版的程式、紅石與指令方塊，為台灣的生態設計解方。報名至 10/15 截止。",
+    "2026 麥塊盃（Minecraft 教育版創意大賽）由台灣微軟指導，主題「萬物共生：動態平衡與生態調控」。國小到高中生 2～4 人組隊，全程線上，用麥塊教育版的程式、紅石與指令方塊，為台灣的生態設計解方。報名至 10/15 截止。",
   // 搜尋引擎與 AI 助理辨識用的別名（使用者可能這樣搜尋）
   alternateNames: ["麥塊盃", "2026麥塊盃", "MCUP", "Minecraft 教育版創意大賽", "麥塊比賽", "Minecraft 比賽"],
   url: "https://mcuptw.vercel.app",
@@ -18,10 +19,10 @@ export const site = {
 } as const;
 
 export const organizers = {
-  // 指導單位：台灣微軟股份有限公司。2026-09-09 下架、10-05 恢復、10-07 再次先拿掉。
-  // 要掛回去時，把 "台灣微軟股份有限公司" 填回這個陣列（頁尾、llms.txt 自動出現），
-  // 另需手動改：rules.ts 指導單位與微軟獎狀兩行、本檔 seoDescription、FAQ「麥塊盃是什麼比賽？」、獎項說明。
-  guidance: [] as readonly string[],
+  // 指導單位：台灣微軟股份有限公司。2026-09-09 下架、10-05 恢復、10-07 先拿掉、2026-11 微軟同意後掛回。
+  // 清空這個陣列時，頁尾與 llms.txt 會自動不顯示「指導」那一行；另需手動改 rules.ts 指導單位、本檔 seoDescription 與 FAQ。
+  // 「得獎者另頒發微軟獎狀」尚未掛回，待微軟確認獎狀後再加（awards 與 rules.ts 獎項各一處）。
+  guidance: ["台灣微軟股份有限公司"] as readonly string[],
   host: ["臺灣機器人教育聯盟", "Coin 麥塊教育團隊"],
   coHost: [
     "必買夢想站",
@@ -46,7 +47,7 @@ export const schedule = [
   {
     date: "1/17",
     label: "線上決賽暨頒獎典禮",
-    note: "2027/1/17（日）09:00–12:00 三會議室直播，14:30 線上頒獎",
+    note: "2027/1/17（日）09:00–12:00 三會議室線上簡報（錄影、不直播），14:30 線上頒獎典禮直播",
   },
 ] as const;
 
@@ -128,7 +129,7 @@ export const awards = {
   finish: {
     group: "頒獎典禮",
     items: [
-      "2027 年 1 月 17 日（日）14:30 線上舉行，公布各組名次與網路人氣獎。",
+      "2027 年 1 月 17 日（日）14:30 線上舉行並同步直播，公布各組名次與網路人氣獎。",
       "所有完成繳件的隊伍都有獎狀，把這一季的努力帶回家。",
     ],
   },
@@ -138,7 +139,7 @@ export const awards = {
 export const faq = [
   {
     q: "麥塊盃是什麼比賽？",
-    a: "麥塊盃是以 Minecraft 教育版（麥塊）為平台的學生創意競賽，由臺灣機器人教育聯盟與 Coin 麥塊教育團隊主辦。2026 年是第二屆，主題為「萬物共生：動態平衡與生態調控」，國小到高中生組隊參加，全程線上進行。",
+    a: "麥塊盃是以 Minecraft 教育版（麥塊）為平台的學生創意競賽，由臺灣機器人教育聯盟與 Coin 麥塊教育團隊主辦、台灣微軟股份有限公司指導。2026 年是第二屆，主題為「萬物共生：動態平衡與生態調控」，國小到高中生組隊參加，全程線上進行。",
   },
   {
     q: "競賽何時開始與結束？",
@@ -175,7 +176,46 @@ export const faq = [
 ] as const;
 
 // 最新消息（依日期新到舊排列）
-export const news = [
+type NewsItem = {
+  slug: string;
+  date: string;
+  title: string;
+  summary: string;
+  body: readonly string[];
+  /** YouTube 影片 ID（網址 youtu.be/ 後面那串），有填就會嵌入播放器 */
+  video?: string;
+  /** 條列區塊，顯示在內文後面 */
+  sections?: readonly { heading: string; items: readonly string[]; /** 隊名這類短項目，排成兩欄 */ columns?: boolean }[];
+  /** 公告最下方的按鈕 */
+  links?: readonly { label: string; href: string }[];
+};
+
+export const news: readonly NewsItem[] = [
+  {
+    slug: "2026-finalists",
+    date: "2026-12-22",
+    title: "決賽晉級名單與神秘任務公告",
+    summary: "恭喜 25 支隊伍晉級決賽！決賽延伸題目「神秘任務」同步公布，最終世界檔請在 2027/1/16（六）23:59 前繳交。",
+    video: "m_Mbsae9eUI",
+    body: [
+      "恭喜以下 25 支隊伍晉級 2026 麥塊盃決賽！也謝謝每一支完成作品的隊伍，為台灣的生態想出這麼多不同的解方。",
+      "決賽延伸題目「神秘任務」同步公布：請晉級隊伍從三個任務中選一個，加入原本的作品，並在 2027 年 1 月 16 日（六）23:59 前繳交最終世界檔。",
+      "決賽當天的流程、規定和要用的檔案，都整理在「決賽專區」。",
+    ],
+    sections: [
+      { heading: "國小組晉級隊伍（20 隊，依隊伍編號排列）", columns: true, items: finalists.elementary },
+      { heading: "國高中組晉級隊伍（5 隊，依隊伍編號排列）", columns: true, items: finalists.junior },
+      {
+        heading: "神秘任務（三選一）",
+        items: missions.map((m) => `${m.no}｜${m.title}：${m.desc}`),
+      },
+      { heading: "神秘任務怎麼計分", items: missionRules },
+    ],
+    links: [
+      { label: "前往決賽專區", href: "/final" },
+      { label: "人氣獎辦法", href: "/rules#popular" },
+    ],
+  },
   {
     slug: "2026-rules-v4",
     date: "2026-09-02",
@@ -200,7 +240,7 @@ export const news = [
       "詳細賽制、時程與獎項以最新公告為準，請見簡章頁。報名表與作品繳交表等連結，將於本頁陸續公告，敬請留意官方 Facebook 與 LINE。",
     ],
   },
-] as const;
+];
 
 // 歷年成果──2025 回顧
 export const history2025 = {
