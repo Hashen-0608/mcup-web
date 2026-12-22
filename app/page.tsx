@@ -5,6 +5,7 @@ import {
   qualification,
   themeIntro,
   awards,
+  news,
 } from "@/content/data";
 import { links, payment } from "@/content/links";
 import { SectionHeading, LinkButton } from "@/components/ui";
@@ -58,6 +59,30 @@ export default function HomePage() {
           </div>
         </div>
         <div className="hero-fade pointer-events-none absolute inset-x-0 bottom-0 h-20" aria-hidden />
+      </section>
+
+      {/* ── 最新公告入口：自動帶出 news 第一則 ── */}
+      <section className="mx-auto max-w-6xl px-4 pt-10">
+        <Link
+          href={`/news#${news[0].slug}`}
+          className="flex flex-col gap-4 rounded-2xl border-2 border-primary-500 bg-primary-50 p-6 transition-shadow hover:shadow-md sm:flex-row sm:items-center sm:justify-between"
+        >
+          <div>
+            <p className="text-sm font-bold text-primary-600">最新公告 · {news[0].date}</p>
+            <p className="mt-1 text-xl font-black text-secondary-700">{news[0].title}</p>
+            <p className="mt-1 leading-relaxed text-ink/80">{news[0].summary}</p>
+          </div>
+          <span className="shrink-0 self-start rounded-xl bg-primary-500 px-5 py-2.5 font-bold text-white sm:self-auto">
+            看完整公告
+          </span>
+        </Link>
+        <p className="mt-3 text-center text-sm text-ink/60">
+          晉級隊伍請看{" "}
+          <Link href="/final" className="font-bold text-secondary-600 underline">
+            決賽專區
+          </Link>
+          ：題目、繳交期限、當天流程都在這裡。
+        </p>
       </section>
 
       {/* ── 重要時程 ── */}
