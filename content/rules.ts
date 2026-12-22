@@ -208,6 +208,7 @@ export const rules: RuleSection[] = [
     id: "final",
     title: "線上決賽",
     blocks: [
+      { kind: "link", href: "/final", label: "12/22 更新：前往決賽專區", note: "決賽簡報時間、流程與神秘任務規則已有更新（每隊 12 分鐘、任務可選多個），請以決賽專區為準。" },
       {
         kind: "ul",
         items: [
@@ -270,6 +271,7 @@ export const rules: RuleSection[] = [
     id: "popular",
     title: "網路人氣獎辦法",
     blocks: [
+      { kind: "link", href: "/final#popular", label: "12/22 更新：前往決賽專區", note: "人氣獎已改為用表單繳交素材、由大會統一發文，請以決賽專區的說明為準。" },
       {
         kind: "ul",
         items: [
