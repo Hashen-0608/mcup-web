@@ -9,6 +9,7 @@ const navItems = [
   { href: "/rules", label: "簡章" },
   { href: "/rules#payment", label: "繳費" },
   { href: "/submit", label: "繳交說明" },
+  { href: "/final", label: "決賽專區" },
   { href: "/news", label: "最新消息" },
   { href: "/history", label: "歷年成果" },
 ];
