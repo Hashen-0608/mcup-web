@@ -4,7 +4,7 @@ import { TODO } from "@/content/links";
 /** 決賽專區的連結。還沒確定的用 TODO 佔位，按鈕會顯示「即將公告」；確定後把 TODO 換成網址。 */
 export const finalLinks = {
   // 最終世界檔繳交表（1/16 23:59 截止）
-  submitFinalWorld: TODO,
+  submitFinalWorld: "https://docs.google.com/forms/d/e/1FAIpQLSeRQZC0nWmZFSoa1n1gnAmOC1C-tGZWyoCxy-PE17Jh0WjR2Q/viewform",
   // 最佳人氣獎素材繳交表（1/7 18:00 截止）
   popularForm: "https://docs.google.com/forms/d/e/1FAIpQLScn3STNqGJtqNCudW2YUM47vnaU2y4CW8CA_OzlRkhoCzy2fw/viewform",
   // 官方 LINE ID
@@ -51,7 +51,7 @@ export const finalDates = [
   { date: "1/7（四）", time: "18:00", label: "最佳人氣獎素材繳交截止", note: "1/8 所有貼文同時發布" },
   { date: "1/15（五）", time: "18:30–19:00", label: "會前連線測試", note: "第一次參加的隊伍，很建議來試一次" },
   { date: "1/15（五）", time: "23:59", label: "人氣獎計票截止", note: "以當下按讚數為準" },
-  { date: "1/16（六）", time: "23:59", label: "最終世界檔繳交截止", note: "繳交方式即將公告" },
+  { date: "1/16（六）", time: "23:59", label: "最終世界檔繳交截止", note: "用決賽專區的表單繳交" },
   { date: "1/17（日）", time: "09:00 起", label: "決賽線上簡報", note: "各隊依時段進場，每隊 12 分鐘" },
   { date: "1/17（日）", time: "13:30", label: "受獎隊伍收到 Email", note: "信裡有麥塊世界代碼與加入時間" },
   { date: "1/17（日）", time: "14:30", label: "頒獎典禮", note: "先看線上直播，再分批加入麥塊世界" },
